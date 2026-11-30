@@ -63,6 +63,7 @@ module tb_spi_top;
     core_req_i.data   = '0;
     core_req_i.valid  = 0;
     core_req_i.core   = 0;
+    core_req_i.we     = 0;
     core_resp_i.ready = 1;
   end
 
@@ -194,6 +195,7 @@ module tb_spi_top;
         core_req_i.addr  = a;
         core_req_i.data  = d;
         core_req_i.valid = 1;
+        core_req_i.we    = a == ADDR_TO_HOST ? 1 : 0;
 
         for (int t = 0; t < timeout && !fired; t++) begin
             @(posedge clk);

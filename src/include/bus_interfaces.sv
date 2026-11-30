@@ -3,16 +3,17 @@ interface core_req_if;
   logic [7:0]  addr;
   logic        core;
   logic [15:0] data;
+  logic        we;
   logic        valid;
   logic        ready;
 
   modport source (
-    output addr, core, data, valid,
+    output addr, core, data, we, valid,
     input  ready
   );
 
   modport sink (
-    input  addr, core, data, valid,
+    input  addr, core, data, we, valid,
     output ready
   );
 

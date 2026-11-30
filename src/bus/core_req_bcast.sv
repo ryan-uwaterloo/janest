@@ -12,6 +12,7 @@ module core_req_bcast #(
     assign out[i].core  = in.core;
     assign out[i].data  = in.data;
     assign out[i].valid = in.valid;
+    assign out[i].we    = in.we;
     assign rdy[i]       = out[i].ready;
   end
 

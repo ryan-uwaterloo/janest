@@ -96,8 +96,8 @@ module spi_top (
   end
 
   logic fifo_read_valid, fifo_write_valid;
-  assign fifo_read_valid = core_req.valid & core_req.ready & (core_req.addr == extern_pkg::EXT_FIFO_FROM_HOST);
-  assign fifo_write_valid = core_req.valid & core_req.ready & (core_req.addr == extern_pkg::EXT_FIFO_TO_HOST);
+  assign fifo_read_valid = core_req.valid & core_req.ready & (core_req.addr == extern_pkg::EXT_FIFO_FROM_HOST) & !core_req.we;
+  assign fifo_write_valid = core_req.valid & core_req.ready & (core_req.addr == extern_pkg::EXT_FIFO_TO_HOST) & core_req.we;
 
   always_ff @(posedge clk ) begin : host2fifo_data
     if (!rst_n) begin

@@ -20,6 +20,7 @@ module core_req_arb (
     out.addr  = grant1 ? in1.addr : in0.addr;
     out.core  = grant1 ? in1.core : in0.core;
     out.data  = grant1 ? in1.data : in0.data;
+    out.we    = grant1 ? inq.we   : in0.we;
 
     in0.ready = out.ready & ~grant1;
     in1.ready = out.ready &  grant1;
